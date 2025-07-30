@@ -8,6 +8,7 @@
 import SwiftUI
 
 public enum BezierCornerRadius {
+  case round0
   case round2
   case round3
   case round4
@@ -24,6 +25,8 @@ public enum BezierCornerRadius {
 
   var rawValue: CGFloat {
     switch self {
+    case .round0:
+      return CGFloat(0)
     case .round2:
       return CGFloat(2)
     case .round3:

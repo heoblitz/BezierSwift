@@ -8,6 +8,7 @@
 import SwiftUI
 
 public enum BezierElevation {
+  case mEv0
   case mEv1
   case mEv2
   case mEv3
@@ -17,6 +18,7 @@ public enum BezierElevation {
 
   var rawValue: (semanticColor: SemanticColor, x: CGFloat, y: CGFloat, blur: CGFloat) {
     switch self {
+    case .mEv0: return (.bgTransparent, 0, 0, 0)
     case .mEv1: return (.shdwMedium, 0, 1, 4)
     case .mEv2: return (.shdwMedium, 0, 2, 6)
     case .mEv3: return (.shdwLarge, 0, 4, 20)
