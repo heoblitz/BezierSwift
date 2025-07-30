@@ -141,7 +141,7 @@ extension Bezier {
             .applyBezierFontStyle(.normal16)
         },
         right: {
-          Image(systemName: "chevron.right")
+          Image("chevronSmallRight", bundle: .module)
         }
       )
       Bezier.ListItem(
@@ -151,7 +151,7 @@ extension Bezier {
             .applyBezierFontStyle(.normal16)
         },
         right: {
-          Image(systemName: "chevron.right")
+          Image("chevronSmallRight", bundle: .module)
         }
       )
       Bezier.ListItem(
@@ -161,7 +161,7 @@ extension Bezier {
             .applyBezierFontStyle(.normal16)
         },
         right: {
-          Image(systemName: "chevron.right")
+          Image("chevronSmallRight", bundle: .module)
         }
       )
       Bezier.ListItem(
@@ -171,7 +171,7 @@ extension Bezier {
             .applyBezierFontStyle(.normal16)
         },
         right: {
-          Image(systemName: "chevron.right")
+          Image("chevronSmallRight", bundle: .module)
         }
       )
     }

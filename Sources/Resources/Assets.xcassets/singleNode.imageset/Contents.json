@@ -1,0 +1,15 @@
+{
+  "images" : [
+    {
+      "filename" : "singleNode.svg",
+      "idiom" : "universal"
+    }
+  ],
+  "properties" : {
+     "preserves-vector-representation" : true
+  },
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

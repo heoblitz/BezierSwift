@@ -39,5 +39,3 @@ extension SemanticColor {
     self.color(isInverted: true)
   }
 }
-
-
