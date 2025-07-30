@@ -7,25 +7,28 @@
 
 import SwiftUI
 
-public struct SectionLabel: View {
-  private let text: String
-  
-  init(text: String) {
-    self.text = text
-  }
-  
-  public var body: some View {
-    HStack(spacing: .zero) {
-      HStack(spacing: .zero) {
-        Text(self.text)
-          .applyBezierFontStyle(.bold14, semanticColor: .txtBlackDark)
-      }
-      .padding(EdgeInsets(top: 4, leading: 6, bottom: 4, trailing: 12))
+extension Bezier {
+  public struct SectionLabel: View {
+    private let text: String
+    
+    init(text: String) {
+      self.text = text
     }
-    .frame(minHeight: 32)
+    
+    public var body: some View {
+      HStack(spacing: .zero) {
+        HStack(spacing: .zero) {
+          Text(self.text)
+            .applyBezierFontStyle(.bold14, semanticColor: .txtBlackDark)
+        }
+        .padding(EdgeInsets(top: 4, leading: 6, bottom: 4, trailing: 12))
+      }
+      .frame(minHeight: 32)
+    }
   }
+
 }
 
 #Preview {
-  SectionLabel(text: "Hello")
+  Bezier.SectionLabel(text: "Hello")
 }

@@ -7,129 +7,131 @@
 
 import SwiftUI
 
-public struct ListItem<
-  Left: View,
-  Center: View,
-  Right: View,
-  Footer: View
->: View {
-  public enum ItemSize {
-    case large
-    case medium
-    case small
-    
-    var minContentHeight: CGFloat {
-      switch self {
-      case .large:
-        return 40.f
-      case .medium:
-        return 32.f
-      case .small:
-        return 28.f
-      }
-    }
-    
-    var verticalPadding: CGFloat {
-      switch self {
-      case .large:
-        return 6.f
-      case .medium:
-        return 8.f
-      case .small:
-        return 6.f
-      }
-    }
-  }
-  
-  private let itemSize: ItemSize
-  private let left: Left?
-  private let center: Center
-  private let right: Right?
-  private let footer: Footer?
-  
-  public init(
-    size: ItemSize,
-    @ViewBuilder left: () -> Left,
-    @ViewBuilder center: () -> Center,
-    @ViewBuilder right: () -> Right? = { nil },
-    @ViewBuilder footer: () -> Footer? = { nil }
-  ) {
-    self.itemSize = size
-    self.left = left()
-    self.center = center()
-    self.right = right()
-    self.footer = footer()
-  }
-  
-  public init(
-    size: ItemSize,
-    @ViewBuilder left: () -> Left,
-    @ViewBuilder center: () -> Center,
-    @ViewBuilder right: () -> Right? = { nil }
-  ) where Footer == EmptyView {
-    self.itemSize = size
-    self.left = left()
-    self.center = center()
-    self.right = right()
-    self.footer = nil
-  }
-  
-  public init(
-    size: ItemSize,
-    @ViewBuilder left: () -> Left,
-    @ViewBuilder center: () -> Center
-  ) where Right == EmptyView, Footer == EmptyView {
-    self.itemSize = size
-    self.left = left()
-    self.center = center()
-    self.right = nil
-    self.footer = nil
-  }
-  
-  public init(
-    size: ItemSize,
-    @ViewBuilder center: () -> Center,
-    @ViewBuilder right: () -> Right
-  ) where Left == EmptyView, Footer == EmptyView {
-    self.itemSize = size
-    self.left = nil
-    self.center = center()
-    self.right = right()
-    self.footer = nil
-  }
-  
-  public init(
-    size: ItemSize,
-    @ViewBuilder center: () -> Center
-  ) where Left == EmptyView, Right == EmptyView, Footer == EmptyView {
-    self.itemSize = size
-    self.left = nil
-    self.center = center()
-    self.right = nil
-    self.footer = nil
-  }
-  
-  public var body: some View {
-    VStack(spacing: 4) {
-      HStack(spacing: 10) {
-        if let left {
-          left
-        }
-        
-        self.center
-          .frame(maxWidth: .infinity, alignment: .leading)
-        
-        if let right {
-          right
+extension Bezier {
+  public struct ListItem<
+    Left: View,
+    Center: View,
+    Right: View,
+    Footer: View
+  >: View {
+    public enum ItemSize {
+      case large
+      case medium
+      case small
+      
+      var minContentHeight: CGFloat {
+        switch self {
+        case .large:
+          return 40.f
+        case .medium:
+          return 32.f
+        case .small:
+          return 28.f
         }
       }
       
-      if let footer {
-        footer
+      var verticalPadding: CGFloat {
+        switch self {
+        case .large:
+          return 6.f
+        case .medium:
+          return 8.f
+        case .small:
+          return 6.f
+        }
       }
     }
-    .frame(minHeight: self.itemSize.minContentHeight)
-    .padding(.vertical, self.itemSize.verticalPadding)
+    
+    private let itemSize: ItemSize
+    private let left: Left?
+    private let center: Center
+    private let right: Right?
+    private let footer: Footer?
+    
+    public init(
+      size: ItemSize,
+      @ViewBuilder left: () -> Left,
+      @ViewBuilder center: () -> Center,
+      @ViewBuilder right: () -> Right? = { nil },
+      @ViewBuilder footer: () -> Footer? = { nil }
+    ) {
+      self.itemSize = size
+      self.left = left()
+      self.center = center()
+      self.right = right()
+      self.footer = footer()
+    }
+    
+    public init(
+      size: ItemSize,
+      @ViewBuilder left: () -> Left,
+      @ViewBuilder center: () -> Center,
+      @ViewBuilder right: () -> Right? = { nil }
+    ) where Footer == EmptyView {
+      self.itemSize = size
+      self.left = left()
+      self.center = center()
+      self.right = right()
+      self.footer = nil
+    }
+    
+    public init(
+      size: ItemSize,
+      @ViewBuilder left: () -> Left,
+      @ViewBuilder center: () -> Center
+    ) where Right == EmptyView, Footer == EmptyView {
+      self.itemSize = size
+      self.left = left()
+      self.center = center()
+      self.right = nil
+      self.footer = nil
+    }
+    
+    public init(
+      size: ItemSize,
+      @ViewBuilder center: () -> Center,
+      @ViewBuilder right: () -> Right
+    ) where Left == EmptyView, Footer == EmptyView {
+      self.itemSize = size
+      self.left = nil
+      self.center = center()
+      self.right = right()
+      self.footer = nil
+    }
+    
+    public init(
+      size: ItemSize,
+      @ViewBuilder center: () -> Center
+    ) where Left == EmptyView, Right == EmptyView, Footer == EmptyView {
+      self.itemSize = size
+      self.left = nil
+      self.center = center()
+      self.right = nil
+      self.footer = nil
+    }
+    
+    public var body: some View {
+      VStack(spacing: 4) {
+        HStack(spacing: 10) {
+          if let left {
+            left
+          }
+          
+          self.center
+            .frame(maxWidth: .infinity, alignment: .leading)
+          
+          if let right {
+            right
+          }
+        }
+        
+        if let footer {
+          footer
+        }
+      }
+      .frame(minHeight: self.itemSize.minContentHeight)
+      .padding(.vertical, self.itemSize.verticalPadding)
+    }
   }
 }
 
@@ -153,7 +155,7 @@ public struct ListItem<
   ScrollView {
     LazyVStack(spacing: .zero, pinnedViews: [.sectionHeaders]) {
       ForEach(items, id: \.chatName) { emoji, chatName in
-        ListItem(
+        Bezier.ListItem(
           size: .small,
           left: {
             Text(emoji)

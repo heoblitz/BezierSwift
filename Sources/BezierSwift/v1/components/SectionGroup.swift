@@ -7,131 +7,134 @@
 
 import SwiftUI
 
-public struct SectionGroup<Header: View, Content: View, Footer: View>: View {
-  public enum SectionType {
-    case card
-    case solid
+extension Bezier {
+  public struct SectionGroup<Header: View, Content: View, Footer: View>: View {
+    public enum SectionType {
+      case card
+      case solid
 
-    var headerFooterHorizontalPadding: CGFloat {
-      return 10.f
-    }
-
-    var sectionVerticalPadding: CGFloat {
-      switch self {
-      case .card: return 10.f
-      case .solid: return 0.f
+      var headerFooterHorizontalPadding: CGFloat {
+        return 10.f
       }
-    }
 
-    var backgroundColor: SemanticColor {
-      switch self {
-      case .card: return .bgWhiteLow
-      case .solid: return .bgTransparent
+      var sectionVerticalPadding: CGFloat {
+        switch self {
+        case .card: return 10.f
+        case .solid: return 0.f
+        }
+      }
+
+      var backgroundColor: SemanticColor {
+        switch self {
+        case .card: return .bgWhiteLow
+        case .solid: return .bgTransparent
+        }
+      }
+      
+      var bezierElevation: BezierElevation {
+        switch self {
+        case .card: return .mEv2
+        case .solid: return .mEv0
+        }
+      }
+      
+      var cornerRadius: BezierCornerRadius {
+        switch self {
+        case .card: return .round16
+        case .solid: return .round0
+        }
+      }
+      
+      var shouldShowDivider: Bool {
+        switch self {
+        case .card: return false
+        case .solid: return true
+        }
       }
     }
     
-    var bezierElevation: BezierElevation {
-      switch self {
-      case .card: return .mEv2
-      case .solid: return .mEv0
-      }
+    private let sectionType: SectionType
+    private let header: Header?
+    private let content: Content
+    private let footer: Footer?
+    
+    public init(
+      type: SectionType = .solid,
+      @ViewBuilder content: () -> Content
+    ) where Header == EmptyView, Footer == EmptyView {
+      self.sectionType = type
+      self.header = nil
+      self.content = content()
+      self.footer = nil
     }
     
-    var cornerRadius: BezierCornerRadius {
-      switch self {
-      case .card: return .round16
-      case .solid: return .round0
-      }
+    public init(
+      type: SectionType = .solid,
+      @ViewBuilder header: () -> Header? = { nil },
+      @ViewBuilder content: () -> Content,
+      @ViewBuilder footer: () -> Footer? = { nil }
+    ) {
+      self.sectionType = type
+      self.header = header()
+      self.content = content()
+      self.footer = footer()
     }
     
-    var shouldShowDivider: Bool {
-      switch self {
-      case .card: return false
-      case .solid: return true
+    @ViewBuilder
+    private var sectionDivider: some View {
+      SemanticColor.bgBlackLight.color
+        .frame(height: 1)
+    }
+    
+    public var body: some View {
+      VStack(spacing: .zero) {
+        if let header {
+          header
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, self.sectionType.headerFooterHorizontalPadding)
+        }
+        
+        if self.sectionType.shouldShowDivider {
+          self.sectionDivider
+        }
+        
+        content
+        
+        if self.sectionType.shouldShowDivider {
+          self.sectionDivider
+        }
+        
+        if let footer {
+          footer
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, self.sectionType.headerFooterHorizontalPadding)
+        }
       }
+      .frame(maxWidth: .infinity)
+      .padding(.vertical, self.sectionType.sectionVerticalPadding)
+      .background { self.sectionType.backgroundColor.color }
+      .applyBezierCornerRadius(type: self.sectionType.cornerRadius)
+      .applyBezierElevation(self.sectionType.bezierElevation)
     }
   }
-  
-  private let sectionType: SectionType
-  private let header: Header?
-  private let content: Content
-  private let footer: Footer?
-  
-  public init(
-    type: SectionType = .solid,
-    @ViewBuilder content: () -> Content
-  ) where Header == EmptyView, Footer == EmptyView {
-    self.sectionType = type
-    self.header = nil
-    self.content = content()
-    self.footer = nil
-  }
-  
-  public init(
-    type: SectionType = .solid,
-    @ViewBuilder header: () -> Header? = { nil },
-    @ViewBuilder content: () -> Content,
-    @ViewBuilder footer: () -> Footer? = { nil }
-  ) {
-    self.sectionType = type
-    self.header = header()
-    self.content = content()
-    self.footer = footer()
-  }
-  
-  @ViewBuilder
-  private var sectionDivider: some View {
-    SemanticColor.bgBlackLight.color
-      .frame(height: 1)
-  }
-  
-  public var body: some View {
-    VStack(spacing: .zero) {
-      if let header {
-        header
-          .frame(maxWidth: .infinity, alignment: .leading)
-          .padding(.horizontal, self.sectionType.headerFooterHorizontalPadding)
-      }
-      
-      if self.sectionType.shouldShowDivider {
-        self.sectionDivider
-      }
-      
-      content
-      
-      if self.sectionType.shouldShowDivider {
-        self.sectionDivider
-      }
-      
-      if let footer {
-        footer
-          .frame(maxWidth: .infinity, alignment: .leading)
-          .padding(.horizontal, self.sectionType.headerFooterHorizontalPadding)
-      }
-    }
-    .frame(maxWidth: .infinity)
-    .padding(.vertical, self.sectionType.sectionVerticalPadding)
-    .background { self.sectionType.backgroundColor.color }
-    .applyBezierCornerRadius(type: self.sectionType.cornerRadius)
-    .applyBezierElevation(self.sectionType.bezierElevation)
-  }
+
 }
 
 #Preview {
-  SectionGroup(type: .card) {
+  Bezier.SectionGroup(type: .card) {
     Text("hi")
   }
   .padding()
   
-  SectionGroup(
-    header: { SectionLabel(text: "헤더") },
+  Bezier.SectionGroup(
+    header: { Bezier.SectionLabel(text: "헤더") },
     content: { Text("Content") },
-    footer: { SectionLabel(text: "Footer") }
+    footer: { Bezier.SectionLabel(text: "Footer") }
   )
   
-  SectionGroup {
+  Bezier.SectionGroup {
     VStack(spacing: .zero) {
-      ListItem(
+      Bezier.ListItem(
         size: .small,
         center: {
           Text("앱 버전")
@@ -141,7 +144,7 @@ public struct SectionGroup<Header: View, Content: View, Footer: View>: View {
           Image(systemName: "chevron.right")
         }
       )
-      ListItem(
+      Bezier.ListItem(
         size: .small,
         center: {
           Text("이용약관")
@@ -151,7 +154,7 @@ public struct SectionGroup<Header: View, Content: View, Footer: View>: View {
           Image(systemName: "chevron.right")
         }
       )
-      ListItem(
+      Bezier.ListItem(
         size: .small,
         center: {
           Text("개인정보처리방침")
@@ -161,7 +164,7 @@ public struct SectionGroup<Header: View, Content: View, Footer: View>: View {
           Image(systemName: "chevron.right")
         }
       )
-      ListItem(
+      Bezier.ListItem(
         size: .small,
         center: {
           Text("오픈소스 라이선스")
