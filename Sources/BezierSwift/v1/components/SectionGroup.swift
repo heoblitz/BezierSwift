@@ -1,5 +1,5 @@
 //
-//  BezierSectionGroupV1.swift
+//  SectionGroup.swift
 //  BezierSwift
 //
 //  Created by woody on 7/30/25.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-public struct BezierSectionGroupV1<Header: View, Content: View, Footer: View>: View {
+public struct SectionGroup<Header: View, Content: View, Footer: View>: View {
   public enum SectionType {
     case card
     case solid
@@ -58,48 +58,54 @@ public struct BezierSectionGroupV1<Header: View, Content: View, Footer: View>: V
   private let footer: Footer?
   
   public init(
-    sectionType: SectionType,
+    type: SectionType = .solid,
     @ViewBuilder content: () -> Content
   ) where Header == EmptyView, Footer == EmptyView {
-    self.sectionType = sectionType
+    self.sectionType = type
     self.header = nil
     self.content = content()
     self.footer = nil
   }
   
   public init(
-    sectionType: SectionType,
+    type: SectionType = .solid,
     @ViewBuilder header: () -> Header? = { nil },
     @ViewBuilder content: () -> Content,
     @ViewBuilder footer: () -> Footer? = { nil }
   ) {
-    self.sectionType = sectionType
+    self.sectionType = type
     self.header = header()
     self.content = content()
     self.footer = footer()
+  }
+  
+  @ViewBuilder
+  private var sectionDivider: some View {
+    SemanticColor.bgBlackLight.color
+      .frame(height: 1)
   }
   
   public var body: some View {
     VStack(spacing: .zero) {
       if let header {
         header
+          .frame(maxWidth: .infinity, alignment: .leading)
           .padding(.horizontal, self.sectionType.headerFooterHorizontalPadding)
       }
       
       if self.sectionType.shouldShowDivider {
-        SemanticColor.bgBlackLight.color
-          .frame(height: 1)
+        self.sectionDivider
       }
       
       content
       
       if self.sectionType.shouldShowDivider {
-        SemanticColor.bgBlackLight.color
-          .frame(height: 1)
+        self.sectionDivider
       }
       
       if let footer {
         footer
+          .frame(maxWidth: .infinity, alignment: .leading)
           .padding(.horizontal, self.sectionType.headerFooterHorizontalPadding)
       }
     }
@@ -112,14 +118,60 @@ public struct BezierSectionGroupV1<Header: View, Content: View, Footer: View>: V
 }
 
 #Preview {
-  BezierSectionGroupV1(sectionType: .card) {
+  SectionGroup(type: .card) {
     Text("hi")
   }
   .padding()
   
-  BezierSectionGroupV1(sectionType: .solid) {
-    Text("hi")
+  SectionGroup(
+    header: { SectionLabel(text: "헤더") },
+    content: { Text("Content") },
+    footer: { SectionLabel(text: "Footer") }
+  )
+  
+  SectionGroup {
+    VStack(spacing: .zero) {
+      ListItem(
+        size: .small,
+        center: {
+          Text("앱 버전")
+            .applyBezierFontStyle(.normal16)
+        },
+        right: {
+          Image(systemName: "chevron.right")
+        }
+      )
+      ListItem(
+        size: .small,
+        center: {
+          Text("이용약관")
+            .applyBezierFontStyle(.normal16)
+        },
+        right: {
+          Image(systemName: "chevron.right")
+        }
+      )
+      ListItem(
+        size: .small,
+        center: {
+          Text("개인정보처리방침")
+            .applyBezierFontStyle(.normal16)
+        },
+        right: {
+          Image(systemName: "chevron.right")
+        }
+      )
+      ListItem(
+        size: .small,
+        center: {
+          Text("오픈소스 라이선스")
+            .applyBezierFontStyle(.normal16)
+        },
+        right: {
+          Image(systemName: "chevron.right")
+        }
+      )
+    }
+    .padding(.horizontal, 20)
   }
 }
-
-

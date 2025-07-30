@@ -1,5 +1,5 @@
 //
-//  BezierColorV1.swift
+//  SemanticColor+Extension.swift
 //  BezierSwift
 //
 //  Created by woody on 7/30/25.
