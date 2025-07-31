@@ -8,58 +8,58 @@
 import SwiftUI
 
 extension Bezier {
-  public struct SectionGroup<Header: View, Content: View, Footer: View>: View {
-    public enum SectionType {
-      case card
-      case solid
+  public enum SectionGroupType {
+    case card
+    case solid
 
-      var headerFooterHorizontalPadding: CGFloat {
-        return 10.f
-      }
+    var headerFooterHorizontalPadding: CGFloat {
+      return 10.f
+    }
 
-      var sectionVerticalPadding: CGFloat {
-        switch self {
-        case .card: return 10.f
-        case .solid: return 0.f
-        }
+    var sectionVerticalPadding: CGFloat {
+      switch self {
+      case .card: return 10.f
+      case .solid: return 0.f
       }
+    }
 
-      var backgroundColor: SemanticColor {
-        switch self {
-        case .card: return .bgWhiteLow
-        case .solid: return .bgTransparent
-        }
-      }
-      
-      var bezierElevation: BezierElevation {
-        switch self {
-        case .card: return .mEv2
-        case .solid: return .mEv0
-        }
-      }
-      
-      var cornerRadius: BezierCornerRadius {
-        switch self {
-        case .card: return .round16
-        case .solid: return .round0
-        }
-      }
-      
-      var shouldShowDivider: Bool {
-        switch self {
-        case .card: return false
-        case .solid: return true
-        }
+    var backgroundColor: SemanticColor {
+      switch self {
+      case .card: return .bgWhiteLow
+      case .solid: return .bgTransparent
       }
     }
     
-    private let sectionType: SectionType
+    var bezierElevation: BezierElevation {
+      switch self {
+      case .card: return .mEv2
+      case .solid: return .mEv0
+      }
+    }
+    
+    var cornerRadius: BezierCornerRadius {
+      switch self {
+      case .card: return .round16
+      case .solid: return .round0
+      }
+    }
+    
+    var shouldShowDivider: Bool {
+      switch self {
+      case .card: return false
+      case .solid: return true
+      }
+    }
+  }
+  
+  public struct SectionGroup<Header: View, Content: View, Footer: View>: View {
+    private let sectionType: SectionGroupType
     private let header: Header?
     private let content: Content
     private let footer: Footer?
     
     public init(
-      type: SectionType = .solid,
+      type: SectionGroupType = .solid,
       @ViewBuilder content: () -> Content
     ) where Header == EmptyView, Footer == EmptyView {
       self.sectionType = type
@@ -69,7 +69,7 @@ extension Bezier {
     }
     
     public init(
-      type: SectionType = .solid,
+      type: SectionGroupType = .solid,
       @ViewBuilder header: () -> Header? = { nil },
       @ViewBuilder content: () -> Content,
       @ViewBuilder footer: () -> Footer? = { nil }

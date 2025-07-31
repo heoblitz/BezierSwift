@@ -70,11 +70,11 @@ extension Bezier {
   
   public struct Avatar<Content: View>: View {
     private let content: Content
-    private let applyRadius: Bool
     private let size: AvatarSize
     private let statusType: StatusType?
     private let border: BezierBorder?
-    
+    private let applyRadius: Bool
+
     public init(
       @ViewBuilder content: () -> Content,
       size: AvatarSize,
@@ -135,22 +135,34 @@ extension Bezier {
       
       Divider()
       
-      Bezier.ListItem(
-        size: .small,
-        left: {
-          Bezier.Avatar(
-            content: { Text("📲") },
-            size: .size24,
-            statusType: .lock,
-            applyRadius: false
+      let items: [(emoji: String, chatName: String)] = [
+        (emoji: "🥕", chatName: "채널마켓"),
+        (emoji: "🏋️‍♀️", chatName: "운동인증방"),
+        (emoji: "🇰🇷", chatName: "한국오피스"),
+        (emoji: "🐞", chatName: "Bug"),
+        (emoji: "☕️", chatName: "커피챗")
+      ]
+      
+      VStack(spacing: .zero) {
+        ForEach(items, id: \.chatName) { emoji, chatName in
+          Bezier.ListItem(
+            size: .small,
+            left: {
+              Bezier.Avatar(
+                content: { Text(emoji) },
+                size: .size24,
+                statusType: .lock,
+                applyRadius: false
+              )
+            },
+            center: {
+              Text(chatName)
+                .applyBezierFontStyle(.normal14)
+            }
           )
-        },
-        center: {
-          Text("모바일")
-            .applyBezierFontStyle(.normal14)
+          .padding(.horizontal, 20)
         }
-      )
-      .padding(.horizontal, 20)
+      }
     }
   }
   .frame(maxWidth: .infinity, maxHeight: .infinity)

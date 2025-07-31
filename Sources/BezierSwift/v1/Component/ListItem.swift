@@ -8,48 +8,48 @@
 import SwiftUI
 
 extension Bezier {
+  public enum ListItemSize {
+    case large
+    case medium
+    case small
+    
+    var minContentHeight: CGFloat {
+      switch self {
+      case .large:
+        return 40.f
+      case .medium:
+        return 32.f
+      case .small:
+        return 28.f
+      }
+    }
+    
+    var verticalPadding: CGFloat {
+      switch self {
+      case .large:
+        return 6.f
+      case .medium:
+        return 8.f
+      case .small:
+        return 6.f
+      }
+    }
+  }
+  
   public struct ListItem<
     Left: View,
     Center: View,
     Right: View,
     Footer: View
   >: View {
-    public enum ItemSize {
-      case large
-      case medium
-      case small
-      
-      var minContentHeight: CGFloat {
-        switch self {
-        case .large:
-          return 40.f
-        case .medium:
-          return 32.f
-        case .small:
-          return 28.f
-        }
-      }
-      
-      var verticalPadding: CGFloat {
-        switch self {
-        case .large:
-          return 6.f
-        case .medium:
-          return 8.f
-        case .small:
-          return 6.f
-        }
-      }
-    }
-    
-    private let itemSize: ItemSize
+    private let itemSize: ListItemSize
     private let left: Left?
     private let center: Center
     private let right: Right?
     private let footer: Footer?
     
     public init(
-      size: ItemSize,
+      size: ListItemSize,
       @ViewBuilder left: () -> Left,
       @ViewBuilder center: () -> Center,
       @ViewBuilder right: () -> Right? = { nil },
@@ -63,7 +63,7 @@ extension Bezier {
     }
     
     public init(
-      size: ItemSize,
+      size: ListItemSize,
       @ViewBuilder left: () -> Left,
       @ViewBuilder center: () -> Center,
       @ViewBuilder right: () -> Right? = { nil }
@@ -76,7 +76,7 @@ extension Bezier {
     }
     
     public init(
-      size: ItemSize,
+      size: ListItemSize,
       @ViewBuilder left: () -> Left,
       @ViewBuilder center: () -> Center
     ) where Right == EmptyView, Footer == EmptyView {
@@ -88,7 +88,7 @@ extension Bezier {
     }
     
     public init(
-      size: ItemSize,
+      size: ListItemSize,
       @ViewBuilder center: () -> Center,
       @ViewBuilder right: () -> Right
     ) where Left == EmptyView, Footer == EmptyView {
@@ -100,7 +100,7 @@ extension Bezier {
     }
     
     public init(
-      size: ItemSize,
+      size: ListItemSize,
       @ViewBuilder center: () -> Center
     ) where Left == EmptyView, Right == EmptyView, Footer == EmptyView {
       self.itemSize = size
