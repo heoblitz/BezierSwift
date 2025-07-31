@@ -26,7 +26,6 @@ extension Bezier {
       .frame(minHeight: 32)
     }
   }
-
 }
 
 #Preview {
