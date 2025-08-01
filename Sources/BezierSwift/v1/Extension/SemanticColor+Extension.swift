@@ -31,11 +31,11 @@ extension SemanticColor {
     Color(uiColor: self.uiColor(isInverted: isInverted))
   }
   
-  var color: Color {
+  public var color: Color {
     self.color(isInverted: false)
   }
   
-  var invertedColor: Color {
+  public var invertedColor: Color {
     self.color(isInverted: true)
   }
 }

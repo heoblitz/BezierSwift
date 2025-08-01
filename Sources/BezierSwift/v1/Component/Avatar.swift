@@ -69,24 +69,24 @@ extension Bezier {
   }
   
   public struct Avatar<Content: View>: View {
-    private let content: Content
     private let size: AvatarSize
     private let statusType: StatusType?
     private let border: BezierBorder?
     private let applyRadius: Bool
+    private let content: Content
 
     public init(
-      @ViewBuilder content: () -> Content,
       size: AvatarSize,
-      statusType: StatusType?,
+      statusType: StatusType? = nil,
       border: BezierBorder? = nil,
-      applyRadius: Bool = true
+      applyRadius: Bool = true,
+      @ViewBuilder content: () -> Content
     ) {
-      self.content = content()
       self.size = size
       self.statusType = statusType
       self.border = border
       self.applyRadius = applyRadius
+      self.content = content()
     }
     
     public var body: some View {
@@ -122,11 +122,12 @@ extension Bezier {
         
         ForEach(avatarSizes, id: \.self) { avatarSize in
           Bezier.Avatar(
-            content: { Color.blue },
             size: avatarSize,
             statusType: .online,
             border: .outer(.bgWhiteNormal, width: 1)
-          )
+          ) {
+            Color.blue
+          }
         }
       }
       .padding()
@@ -149,11 +150,12 @@ extension Bezier {
             size: .small,
             left: {
               Bezier.Avatar(
-                content: { Text(emoji) },
                 size: .size24,
                 statusType: .lock,
                 applyRadius: false
-              )
+              ) {
+                Text(emoji)
+              }
             },
             center: {
               Text(chatName)

@@ -117,7 +117,6 @@ extension Bezier {
       .applyBezierElevation(self.sectionType.bezierElevation)
     }
   }
-
 }
 
 #Preview {
