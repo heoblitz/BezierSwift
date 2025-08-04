@@ -22,7 +22,7 @@ extension Bezier {
       size: AvatarSize = .size24,
       maxCount: Int = 3,
       spacing: CGFloat = -4,
-      border: BezierBorder?,
+      border: BezierBorder? = nil,
       showText: Bool = true,
       @ViewBuilder content: @escaping (Data.Element) -> Content
     ) {

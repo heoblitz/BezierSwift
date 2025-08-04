@@ -27,13 +27,15 @@ extension View {
               cornerRadius: type.rawValue + correction,
               style: .continuous
             )
+            .inset(by: -1)
             .strokeBorder(semanticColor.color, lineWidth: width)
           case .outer(let semanticColor, let width):
             RoundedRectangle(
               cornerRadius: type.rawValue + correction,
               style: .continuous
             )
-            .stroke(semanticColor.color, lineWidth: width)
+            .inset(by: -width)
+            .strokeBorder(semanticColor.color, lineWidth: width)
           }
         }
       }
